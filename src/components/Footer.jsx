@@ -17,7 +17,7 @@ export default function Footer() {
     {
       name: "GitHub",
       icon: <FaGithub />,
-      url: "https://github.com/YOUR_USERNAME",
+      url: "https://github.com/MANJITHA-MK",
     },
     {
       name: "LinkedIn",
@@ -27,7 +27,7 @@ export default function Footer() {
     {
       name: "Email",
       icon: <FaEnvelope />,
-      url: "mailto:YOUR_EMAIL@example.com",
+      url: "mailto:manjithataridu123@gmail.com",
     },
   ];
 
@@ -157,7 +157,7 @@ export default function Footer() {
             </p>
 
             <a
-              href="mailto:YOUR_EMAIL@example.com"
+              href="mailto:manjithataridu123@gmail.com"
               className="group mt-7 inline-flex items-center gap-4 rounded-full border border-[#C6A96B] bg-[#C6A96B] px-6 py-3.5 text-sm font-semibold text-[#080D0B] transition-all duration-300 hover:bg-transparent hover:text-[#C6A96B]"
             >
               <FaEnvelope />

@@ -141,7 +141,7 @@ export default function Hero() {
             </span>
 
             <a
-              href="https://github.com/your-github-username"
+              href="https://github.com/MANJITHA-MK"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
@@ -151,7 +151,7 @@ export default function Hero() {
             </a>
 
             <a
-              href="https://linkedin.com/in/your-linkedin-username"
+              href="https://linkedin.com/in/manjitha-kaluarachchi-92b840303"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"

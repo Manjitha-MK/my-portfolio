@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { Link } from "react-router-dom";
@@ -7,6 +6,7 @@ import {
   FaCode,
   FaExternalLinkAlt,
   FaLayerGroup,
+  FaGithub,
 } from "react-icons/fa";
 
 export default function Projects() {
@@ -49,7 +49,6 @@ export default function Projects() {
       </div>
 
       <div className="relative z-10 mx-auto max-w-7xl">
-
         {/* Section Heading */}
         <div className="mb-20 text-center">
           <div className="mb-7 inline-flex items-center gap-4">
@@ -70,10 +69,9 @@ export default function Projects() {
           </h2>
 
           <p className="mx-auto mt-7 max-w-2xl text-sm leading-8 text-[#A4AEA8] md:text-base">
-            A curated collection of projects built with creativity,
-            thoughtful design, and modern technology. Every project
-            represents an opportunity to learn, create, and solve
-            meaningful problems.
+            A curated collection of projects built with creativity, thoughtful
+            design, and modern technology. Every project represents an
+            opportunity to learn, create, and solve meaningful problems.
           </p>
 
           <div className="mt-9 flex items-center justify-center gap-3">
@@ -170,18 +168,39 @@ export default function Projects() {
                   </h3>
 
                   <p className="flex-grow text-sm leading-7 text-[#A4AEA8] line-clamp-3">
-                    {project.description}
+                    {project.projectSummary}
                   </p>
 
-                  {/* Card footer */}
-                  <div className="mt-7 flex items-center justify-between border-t border-white/[0.08] pt-5">
-                    <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C6A96B]">
-                      Explore Project
-                    </span>
+                  {/* Card Footer */}
+                  <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-white/[0.08] pt-5">
+                    {/* Live Demo */}
+                    {project.projectUrl && (
+                      <a
+                        href={project.projectUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-2 rounded-full border border-[#C6A96B]/40 px-5 py-3 text-xs font-semibold text-[#F5F5F0] transition-all duration-300 hover:-translate-y-1 hover:border-[#C6A96B] hover:bg-[#C6A96B]/10 hover:text-[#C6A96B]"
+                      >
+                        Live Demo
+                        <FaExternalLinkAlt className="text-[10px]" />
+                      </a>
+                    )}
 
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#C6A96B]/30 text-[#C6A96B] transition-all duration-300 group-hover:border-[#C6A96B] group-hover:bg-[#C6A96B] group-hover:text-[#080D0B]">
-                      <FaArrowRight className="text-xs transition-transform duration-300 group-hover:translate-x-1" />
-                    </span>
+                    {/* GitHub */}
+                    {project.githubUrl && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-2 rounded-full border border-[#C6A96B]/40 px-5 py-3 text-xs font-semibold text-[#F5F5F0] transition-all duration-300 hover:-translate-y-1 hover:border-[#C6A96B] hover:bg-[#C6A96B]/10 hover:text-[#C6A96B]"
+                      >
+                        <FaCode className="text-sm" />
+                        Source Code
+                        <FaGithub className="text-[15px]" />
+                      </a>
+                    )}
                   </div>
                 </div>
               </Link>
