@@ -52,24 +52,21 @@ const AdminEditprojectForm = () => {
     formData.append("projectId", projectId);
     formData.append("projectName", title);
     formData.append("description", description);
-    formData.append("Project Summary", summary);
+    formData.append("ProjectSummary", summary);
     formData.append("category", category);
     formData.append("projectUrl", projectUrl);
     formData.append("githubUrl", githubUrl);
     formData.append("isFeatured", isFeatured ? "true" : "false");
 
-    technologies.forEach((tech, index) => {
-      formData.append(`technologies[${index}]`, tech);
+    technologies.forEach((tech) => {
+      formData.append("technologies", tech);
     });
+
     formData.append("existingImages", JSON.stringify(existingImages));
     newImages.forEach((file) => {
       formData.append("newImages", file);
     });
 
-    // Optional: send list of existing image file names
-    existingImages.forEach((img, index) => {
-      formData.append(`existingImages[${index}]`, img);
-    });
 
     try {
       await axios.put(
@@ -77,14 +74,15 @@ const AdminEditprojectForm = () => {
         formData,
         {
           headers: {
-            "Content-Type": "multipart/form-data",
+            Authorization: `Bearer ${sessionStorage.getItem("adminToken")}`,
           },
-        }
+        },
       );
       toast.success("Project updated successfully!");
       navigate("/admin/projects");
-    } catch (error) {
-      toast.error("Failed to update project",error);
+    } catch (err) {
+      console.error("UPDATE ERROR:", err.response?.data || err);
+      toast.error(err.response?.data?.message || "Failed to update project");
     }
   };
   return (
@@ -307,9 +305,9 @@ const AdminEditprojectForm = () => {
                     {existingImages.map((img, index) => (
                       <img
                         key={index}
-                        src={`http://localhost:5000/uploads/${img}`} // adjust if necessary
-                        alt="project"
-                        className="w-20 h-20 object-cover rounded"
+                        src={img}// adjust if necessary
+                        alt={`Project image ${index + 1}`}
+                        className="w-24 h-24 object-cover rounded-lg border"
                       />
                     ))}
                   </div>

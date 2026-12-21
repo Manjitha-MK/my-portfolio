@@ -1,100 +1,142 @@
-// src/components/Navbar.jsx
+
 import { useState } from "react";
 import { Link } from "react-scroll";
-import { FiMenu, FiX, FiLogIn } from "react-icons/fi";
+import { useNavigate } from "react-router-dom";
+import {
+  FiMenu,
+  FiX,
+  FiLogIn,
+  FiArrowUpRight,
+} from "react-icons/fi";
+import "../assets/Navbar.css";
 
 const links = ["home", "about", "projects", "contact"];
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
-
-  const toggleMenu = () => {
-    setMenuOpen(!menuOpen);
-  };
+  const navigate = useNavigate();
 
   const closeMenu = () => {
     setMenuOpen(false);
   };
 
+  const handleLogin = () => {
+    closeMenu();
+    navigate("/admin/login");
+  };
+
   return (
-    <header className="fixed top-0 w-full bg-white shadow-md z-50">
-      <nav className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
-        {/* Left - Logo */}
-        <div className="flex-shrink-0">
-          <h1 className="text-sm tracking-[2px] animate-pulse font-bold text-black">
-            MANJITHA.dev
-          </h1>
-        </div>
+    <header className="fixed top-0 left-0 w-full z-50 px-3 md:px-6 pt-3">
+      <nav className="navbar-glass max-w-7xl mx-auto px-5 md:px-8 py-4 rounded-2xl">
 
-        {/* Center - Navigation Links (Desktop) */}
-        <ul className="hidden md:flex flex-1 justify-center space-x-[45px]">
-          {links.map((link) => (
-            <li key={link}>
-              <Link
-                to={link}
-                spy={true}
-                offset={-64}
-                activeClass="font-bold text-red-900 text-[16px]"
-                className="text-sm tracking-[2px] hover:text-red-900 font-bold cursor-pointer transition-colors uppercase text-gray-500"
-                onClick={closeMenu}
-                // className="text-gray-500 text-sm tracking-[2px] hover:shadow-2xs hover:shadow-indigo-600 font-bold hover:text-indigo-600 cursor-pointer uppercase"
-              >
-                {link}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className="flex items-center justify-between">
 
-        {/* Right - Login button (Desktop) */}
-        <div className="hidden md:flex">
-          <FiLogIn
-            className="text-indigo-700 cursor-not-allowed animate-pulse"
-            size={24}
-            title="Login"
-            onClick={() => {
-              alert("Only Admin can log in");
-            }}
-          />
-        </div>
-
-        {/* Mobile Menu Toggle Button */}
-        <div className="md:hidden">
-          <button
-            onClick={toggleMenu}
-            className="text-gray-700 focus:outline-none"
+          {/* Logo */}
+          <Link
+            to="home"
+            smooth
+            duration={600}
+            className="cursor-pointer group"
+            onClick={closeMenu}
           >
-            {menuOpen ? <FiX size={24} /> : <FiMenu size={24} />}
+            <h1 className="text-lg md:text-xl tracking-[2px] font-bold text-[#F5F5F0] animate-pulse">
+              MANJITHA
+              <span className="text-[#C6A96B]">.dev</span>
+            </h1>
+
+            <p className="text-[9px] tracking-[4px] text-[#A4AEA8] uppercase mt-1">
+              Developer Portfolio
+            </p>
+          </Link>
+
+          {/* Desktop Navigation */}
+          <ul className="hidden md:flex items-center gap-8 lg:gap-11">
+            {links.map((link) => (
+              <li key={link}>
+                <Link
+                  to={link}
+                  spy={true}
+                  smooth={true}
+                  duration={600}
+                  offset={-85}
+                  activeClass="nav-active"
+                  className="nav-link text-sm tracking-[1.5px] font-medium uppercase cursor-pointer"
+                >
+                  {link}
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          {/* Admin Login - Desktop */}
+          <div className="hidden md:flex">
+            <button
+              onClick={handleLogin}
+              className="login-button group flex items-center gap-2 px-4 py-2.5 rounded-xl"
+              title="Admin Login"
+            >
+              <FiLogIn className="text-lg animate-pulse" />
+
+              <span className="text-xs font-semibold tracking-wider">
+                ADMIN
+              </span>
+
+              <FiArrowUpRight className="text-sm group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+            </button>
+          </div>
+
+          {/* Mobile Menu Button */}
+          <button
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="mobile-menu-button md:hidden p-2 rounded-lg transition-all"
+            aria-label="Toggle navigation menu"
+            aria-expanded={menuOpen}
+          >
+            {menuOpen ? <FiX size={23} /> : <FiMenu size={23} />}
           </button>
         </div>
-      </nav>
 
-      {/* Mobile Dropdown Menu */}
-      {menuOpen && (
-        <div className="md:hidden bg-white shadow-md px-4 py-4 space-y-4">
-          {links.map((link) => (
-            <Link
-              key={link}
-              to={link}
-              smooth
-              duration={500}
-              onClick={closeMenu}
-              className="block text-gray-700 tracking-[2px] text-sm hover:text-indigo-600 uppercase cursor-pointer"
+        {/* Mobile Navigation */}
+        {menuOpen && (
+          <div className="mobile-menu md:hidden mt-5 pt-5">
+
+            <ul className="flex flex-col gap-2">
+              {links.map((link) => (
+                <li key={link}>
+                  <Link
+                    to={link}
+                    spy={true}
+                    smooth={true}
+                    duration={600}
+                    offset={-85}
+                    activeClass="mobile-active"
+                    onClick={closeMenu}
+                    className="mobile-nav-link block px-4 py-3 rounded-xl text-sm tracking-[2px] font-semibold uppercase cursor-pointer transition-all duration-300"
+                  >
+                    {link}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            {/* Mobile Admin Login */}
+            <button
+              onClick={handleLogin}
+              className="mobile-login-button mt-4 w-full flex items-center justify-center gap-3 px-4 py-3 rounded-xl transition-all"
             >
-              {link}
-            </Link>
-          ))}
-          <div className="w-full flex">
-            <FiLogIn
-              className="text-gray-600 hover:text-indigo-700 cursor-not-allowed animate-pulse"
-              size={24}
-              title="Login"
-              onClick={() => {
-                alert("Only Admin can log in");
-              }}
-            />
+              <FiLogIn className="text-lg animate-pulse" />
+
+              <span className="text-sm font-semibold tracking-wider">
+                ADMIN LOGIN
+              </span>
+
+              <FiArrowUpRight />
+            </button>
+
           </div>
-        </div>
-      )}
+        )}
+
+      </nav>
     </header>
   );
 }

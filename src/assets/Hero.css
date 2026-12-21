@@ -1,60 +1,241 @@
-/* Hero.css */
+
+/* =================================
+   DARK LUXURY HERO
+================================= */
+
+.hero-section {
+    position: relative;
+    isolation: isolate;
+}
+
+/* Background grid */
+
+.hero-grid {
+    background-image:
+        linear-gradient(rgba(198, 169, 107, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(198, 169, 107, 0.035) 1px, transparent 1px);
+
+    background-size: 55px 55px;
+
+    mask-image: linear-gradient(
+        to bottom,
+        black,
+        transparent 90%
+    );
+}
+
+/* =================================
+   RAIN ANIMATION
+================================= */
 
 .rain {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  top: 0;
-  left: 0;
-  pointer-events: none;
-  z-index: 0;
-  overflow: hidden;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
 }
 
 .drop {
-  position: absolute;
-  bottom: 100%;
-  width: 2px;
-  height: 15px;
-  background: rgba(255, 255, 255, 0.3);
-  animation: fall 0.5s linear infinite;
+    position: absolute;
+    top: -30px;
+    width: 1px;
+    height: 35px;
+
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(164, 174, 168, 0.35)
+    );
+
+    animation: rain-fall linear infinite;
 }
 
-@keyframes fall {
-  to {
-    transform: translateY(100vh);
-  }
+@keyframes rain-fall {
+    from {
+        transform: translateY(-40px);
+    }
+
+    to {
+        transform: translateY(110vh);
+    }
 }
-/* Lightning flashes + dark flicker */
+
+/* =================================
+   LIGHTNING FLASH
+================================= */
+
 .lightning {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  animation: lightningFlash 6s infinite;
-  z-index: 1;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+
+    background: rgba(245, 245, 240, 0);
+
+    animation: lightning-flash 8s infinite;
 }
 
-/* This creates white flashes and dark flicker */
-@keyframes lightningFlash {
-  0%, 97%, 100% {
-    background: transparent;
-  }
-  98% {
-    background: rgba(255, 255, 255, 0.4); /* flash */
-  }
-  98.5% {
-    background: transparent;
-  }
-  99% {
-    background: rgba(255, 255, 255, 0.7); /* brighter flash */
-  }
-  99.3% {
-    background: rgba(0, 0, 0, 0.6); /* dark flicker after flash */
-  }
-  99.6% {
-    background: transparent;
-  }
+@keyframes lightning-flash {
+    0%, 94%, 96%, 100% {
+        background: rgba(245, 245, 240, 0);
+    }
+
+    94.5% {
+        background: rgba(245, 245, 240, 0.025);
+    }
+
+    95% {
+        background: rgba(245, 245, 240, 0.07);
+    }
+
+    95.5% {
+        background: rgba(245, 245, 240, 0.01);
+    }
+}
+
+/* =================================
+   PROFILE FLOATING
+================================= */
+
+.profile-frame {
+    animation: profile-float 6s ease-in-out infinite;
+}
+
+@keyframes profile-float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* =================================
+   FLOATING CARD
+================================= */
+
+.floating-card {
+    animation: card-float 5s ease-in-out infinite;
+}
+
+@keyframes card-float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+/* =================================
+   FLOATING ICONS
+================================= */
+
+.floating-icon {
+    animation: icon-float 4s ease-in-out infinite;
+}
+
+.floating-icon-volleyball {
+    animation-delay: 0.5s;
+}
+
+.floating-icon-cricket {
+    animation-name: cricket-float;
+    animation-duration: 5s;
+    animation-delay: 1s;
+}
+
+@keyframes icon-float {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(5deg);
+    }
+}
+
+@keyframes cricket-float {
+    0%, 100% {
+        transform: translateY(0) rotate(5deg);
+    }
+
+    50% {
+        transform: translateY(12px) rotate(-5deg);
+    }
+}
+
+/* =================================
+   CONTENT ENTRANCE
+================================= */
+
+.hero-content {
+    animation: content-enter 1s ease-out both;
+}
+
+.hero-profile {
+    animation: profile-enter 1.2s ease-out both;
+}
+
+@keyframes content-enter {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes profile-enter {
+    from {
+        opacity: 0;
+        transform: translateX(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* =================================
+   MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 640px) {
+    .hero-section {
+        padding-top: 35px;
+        padding-bottom: 65px;
+    }
+
+    .floating-card {
+        left: -5px;
+        bottom: 5px;
+    }
+
+    .floating-icon {
+        right: 0;
+    }
+}
+
+/* =================================
+   REDUCED MOTION
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .drop,
+    .lightning,
+    .profile-frame,
+    .floating-card,
+    .floating-icon,
+    .hero-content,
+    .hero-profile {
+        animation: none !important;
+    }
 }

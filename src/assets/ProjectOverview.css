@@ -1,0 +1,247 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+
+/* ==========================================
+   PROJECT OVERVIEW - LUXURY THEME
+========================================== */
+
+.po-page {
+    font-family: 'DM Sans', sans-serif;
+    background: #080D0B;
+    color: #F5F5F0;
+    min-height: 100vh;
+    isolation: isolate;
+}
+
+.po-heading {
+    font-family: 'Playfair Display', serif;
+}
+
+.po-container {
+    max-width: 1320px;
+    margin: auto;
+    padding: 45px 30px 100px;
+}
+
+/* ==========================================
+   COLORS & GRADIENTS
+========================================== */
+
+.po-gold {
+    color: #C6A96B;
+}
+
+.po-gradient {
+    background: linear-gradient(
+        120deg,
+        #C6A96B,
+        #F5F5F0,
+        #A4AEA8
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* ==========================================
+   CARDS
+========================================== */
+
+.po-card {
+    background: linear-gradient(
+        145deg,
+        rgba(23, 35, 28, .95),
+        rgba(13, 23, 17, .95)
+    );
+    border: 1px solid rgba(198, 169, 107, .16);
+    transition: border-color .35s ease, box-shadow .35s ease;
+}
+
+.po-card:hover {
+    border-color: rgba(198, 169, 107, .4);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .2);
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.po-button {
+    transition: all .3s ease;
+}
+
+.po-button:hover {
+    transform: translateY(-3px);
+}
+
+/* ==========================================
+   IMAGES
+========================================== */
+
+.po-image {
+    transition: transform .7s cubic-bezier(.2,.8,.2,1);
+}
+
+.po-image:hover {
+    transform: scale(1.025);
+}
+
+/* ==========================================
+   ENTRANCE ANIMATIONS
+========================================== */
+
+.po-enter {
+    animation: poEnter .75s ease both;
+}
+
+.po-delay-1 {
+    animation-delay: .1s;
+}
+
+.po-delay-2 {
+    animation-delay: .2s;
+}
+
+.po-delay-3 {
+    animation-delay: .3s;
+}
+
+.po-delay-4 {
+    animation-delay: .4s;
+}
+
+@keyframes poEnter {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   LOADING SKELETON
+========================================== */
+
+.po-skeleton {
+    background: linear-gradient(
+        90deg,
+        #10251B 25%,
+        #1B3023 50%,
+        #10251B 75%
+    );
+
+    background-size: 200% 100%;
+    animation: poLoading 1.5s infinite;
+}
+
+@keyframes poLoading {
+    to {
+        background-position: -200% 0;
+    }
+}
+
+/* ==========================================
+   LIGHTBOX
+========================================== */
+
+.po-lightbox {
+    animation: poFade .25s ease both;
+}
+
+@keyframes poFade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* ==========================================
+   REACT SLICK
+========================================== */
+
+.po-slider .slick-slide > div {
+    outline: none;
+}
+
+.po-slider .slick-list {
+    border-radius: 18px;
+}
+
+.po-slider .slick-track {
+    display: flex;
+    align-items: center;
+}
+
+/* ==========================================
+   THUMBNAILS
+========================================== */
+
+.po-thumbnail {
+    transition: all .3s ease;
+}
+
+.po-thumbnail:hover {
+    border-color: rgba(198, 169, 107, .7);
+    opacity: 1;
+}
+
+.po-thumbnail.active {
+    border-color: #C6A96B;
+    opacity: 1;
+    box-shadow: 0 0 20px rgba(198, 169, 107, .15);
+}
+
+/* ==========================================
+   DECORATIVE DIVIDER
+========================================== */
+
+.po-divider {
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        rgba(198,169,107,.5),
+        rgba(198,169,107,.04),
+        transparent
+    );
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 768px) {
+    .po-container {
+        padding: 30px 20px 70px;
+    }
+}
+
+@media (max-width: 480px) {
+    .po-container {
+        padding: 25px 16px 60px;
+    }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .po-enter,
+    .po-skeleton,
+    .po-lightbox {
+        animation: none;
+    }
+
+    .po-button,
+    .po-image,
+    .po-thumbnail {
+        transition: none;
+    }
+}

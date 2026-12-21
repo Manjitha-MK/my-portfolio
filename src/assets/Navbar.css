@@ -1,0 +1,171 @@
+
+/* =================================
+   LUXURY NAVBAR
+================================= */
+
+.navbar-glass {
+  background: rgba(8, 13, 11, 0.88);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+
+  border: 1px solid rgba(198, 169, 107, 0.20);
+
+  box-shadow:
+    0 10px 35px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(245, 245, 240, 0.035);
+
+  transition: all 0.3s ease;
+}
+
+/* =================================
+   DESKTOP NAVIGATION
+================================= */
+
+.nav-link {
+  position: relative;
+  color: #A4AEA8;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #C6A96B;
+}
+
+/* Gold underline */
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -9px;
+
+  width: 0;
+  height: 2px;
+
+  background: #C6A96B;
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Active navigation */
+
+.nav-active {
+  color: #C6A96B !important;
+}
+
+.nav-active::after {
+  width: 100%;
+}
+
+/* =================================
+   ADMIN LOGIN
+================================= */
+
+.login-button {
+  background: rgba(198, 169, 107, 0.10);
+  border: 1px solid rgba(198, 169, 107, 0.45);
+  color: #C6A96B;
+
+  transition: all 0.3s ease;
+}
+
+.login-button:hover {
+  background: #C6A96B;
+  color: #080D0B;
+  border-color: #C6A96B;
+
+  box-shadow: 0 5px 20px rgba(198, 169, 107, 0.15);
+}
+
+/* =================================
+   MOBILE MENU BUTTON
+================================= */
+
+.mobile-menu-button {
+  color: #F5F5F0;
+  border: 1px solid rgba(198, 169, 107, 0.25);
+  background: rgba(198, 169, 107, 0.06);
+}
+
+.mobile-menu-button:hover {
+  color: #C6A96B;
+  border-color: #C6A96B;
+  background: rgba(198, 169, 107, 0.12);
+}
+
+/* =================================
+   MOBILE MENU
+================================= */
+
+.mobile-menu {
+  border-top: 1px solid rgba(198, 169, 107, 0.20);
+  animation: mobile-menu-enter 0.3s ease forwards;
+}
+
+.mobile-nav-link {
+  color: #A4AEA8;
+  transition: all 0.3s ease;
+}
+
+.mobile-nav-link:hover {
+  color: #C6A96B;
+  background: rgba(198, 169, 107, 0.08);
+  padding-left: 22px;
+}
+
+.mobile-active {
+  color: #C6A96B !important;
+  background: rgba(198, 169, 107, 0.09);
+  border-left: 2px solid #C6A96B;
+}
+
+/* =================================
+   MOBILE ADMIN LOGIN
+================================= */
+
+.mobile-login-button {
+  color: #C6A96B;
+  background: rgba(198, 169, 107, 0.09);
+  border: 1px solid rgba(198, 169, 107, 0.35);
+}
+
+.mobile-login-button:hover {
+  background: #C6A96B;
+  color: #080D0B;
+}
+
+/* =================================
+   ANIMATIONS
+================================= */
+
+@keyframes mobile-menu-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-glass,
+  .nav-link,
+  .nav-link::after,
+  .login-button,
+  .mobile-menu-button,
+  .mobile-nav-link {
+    transition: none;
+  }
+
+  .mobile-menu {
+    animation: none;
+  }
+}

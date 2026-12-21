@@ -1,0 +1,114 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+
+/* Main page */
+.projects-page {
+    font-family: 'DM Sans', sans-serif;
+    background: #080D0B;
+    color: #F5F5F0;
+    min-height: 100vh;
+}
+
+.projects-heading {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Project card */
+.project-card {
+    background: #0D1711;
+    border: 1px solid rgba(198, 169, 107, .15);
+    transition:
+        transform .4s ease,
+        border-color .4s ease,
+        box-shadow .4s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(198, 169, 107, .55);
+    box-shadow: 0 25px 65px rgba(0, 0, 0, .4);
+}
+
+/* Project image */
+.project-image {
+    transition: transform .7s ease;
+}
+
+.project-card:hover .project-image {
+    transform: scale(1.07);
+}
+
+/* Entrance animation */
+.project-enter {
+    animation: projectEnter .7s ease both;
+}
+
+.project-delay-1 {
+    animation-delay: .1s;
+}
+
+.project-delay-2 {
+    animation-delay: .2s;
+}
+
+@keyframes projectEnter {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Gradient text */
+.project-gradient {
+    background: linear-gradient(
+        120deg,
+        #C6A96B,
+        #F5F5F0,
+        #A4AEA8
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* Loading skeleton */
+.project-skeleton {
+    background: linear-gradient(
+        90deg,
+        #10251B 25%,
+        #1B3023 50%,
+        #10251B 75%
+    );
+    background-size: 200% 100%;
+    animation: projectLoading 1.5s infinite;
+}
+
+@keyframes projectLoading {
+    to {
+        background-position: -200% 0;
+    }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .project-card:hover {
+        transform: translateY(-4px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-card,
+    .project-image {
+        transition: none;
+    }
+
+    .project-enter,
+    .project-skeleton {
+        animation: none;
+    }
+}

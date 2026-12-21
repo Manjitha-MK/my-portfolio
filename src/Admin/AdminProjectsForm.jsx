@@ -10,7 +10,7 @@ const AdminProjectForm = () => {
   const [projectId, setProjectId] = useState("");
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
-  const [summary, setSummary] = useState("")
+  const [summary, setSummary] = useState("");
   const [category, setCategory] = useState("");
   const [technologies, setTechnologies] = useState([]);
   const [projectUrl, setProjectUrl] = useState("");
@@ -63,21 +63,32 @@ const AdminProjectForm = () => {
     images.forEach((img) => formData.append("images", img));
 
     try {
-      console.log("Sending:", formData);
+      const token = sessionStorage.getItem("adminToken");
+
+      if (!token) {
+        toast.error("Please login as admin first");
+        navigate("/admin/login");
+        return;
+      }
+
       const response = await axios.post(
         "http://localhost:5000/api/projects",
-        formData
+        formData,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        },
       );
+
       if (response.status === 201 || response.status === 200) {
-        console.log("projects", formData);
         toast.success("Project created successfully!");
         navigate("/admin/projects");
-      } else {
-        toast.error("Failed to create project. Try again.");
       }
     } catch (err) {
-      console.error("API error:", err);
-      toast.error("Something went wrong. Please check your server.");
+      console.error("API error:", err.response?.data || err);
+
+      toast.error(err.response?.data?.message || "Failed to create project");
     }
   };
 
@@ -315,7 +326,9 @@ const AdminProjectForm = () => {
                   checked={isFeatured}
                   onChange={(e) => setIsFeatured(e.target.checked)}
                 />
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Feature this project</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                  Feature this project
+                </label>
               </div>
             </div>
           </div>

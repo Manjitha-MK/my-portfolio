@@ -36,21 +36,26 @@ const ProjectTable = () => {
     });
   };
 
-  const handleDelete = (projectId) => {
+ 
+const handleDelete = (projectId) => {
     if (window.confirm("Are you sure you want to delete this project?")) {
-      axios
-        .delete(`http://localhost:5000/api/projects/${projectId}`)
-        .then((res) => {
-          console.log();
-          toast.success("Project deleted..");
-          setProjectLoad((prev) => !prev);
-        })
-        .catch((err) => {
-          toast.error("Failed to delete Project");
-          console.error(err);
-        });
+        axios
+            .delete(`http://localhost:5000/api/projects/${projectId}`, {
+                headers: {
+                    Authorization: `Bearer ${sessionStorage.getItem("adminToken")}`
+                }
+            })
+            .then(() => {
+                toast.success("Project deleted successfully!");
+                setProjectLoad((prev) => !prev);
+            })
+            .catch((err) => {
+                toast.error(err.response?.data?.message || "Failed to delete project");
+                console.error(err);
+            });
     }
-  };
+};
+
   if (loading) {
     return (
       <div className="flex justify-center items-center h-screen text-gray-600">
