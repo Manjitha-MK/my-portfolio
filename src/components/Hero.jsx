@@ -6,7 +6,7 @@ import { FaGithub, FaLinkedin, FaArrowRight } from "react-icons/fa";
 
 import { HiOutlineArrowDown, HiOutlineSparkles } from "react-icons/hi";
 
-import profileImg from "../assets/profile.jpg";
+import profileImg from "../assets/profileimg.jpeg";
 import "../assets/Hero.css";
 
 export default function Hero() {
