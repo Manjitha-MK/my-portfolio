@@ -174,34 +174,47 @@ export default function Projects() {
                   </p>
 
                   {/* Card Footer */}
+                  {/* Card Footer */}
                   <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-white/[0.08] pt-5">
                     {/* Live Demo */}
                     {project.projectUrl && (
-                      <a
-                        href={project.projectUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          window.open(
+                            project.projectUrl,
+                            "_blank",
+                            "noopener,noreferrer",
+                          );
+                        }}
                         className="inline-flex items-center gap-2 rounded-full border border-[#C6A96B]/40 px-5 py-3 text-xs font-semibold text-[#F5F5F0] transition-all duration-300 hover:-translate-y-1 hover:border-[#C6A96B] hover:bg-[#C6A96B]/10 hover:text-[#C6A96B]"
                       >
                         Live Demo
                         <FaExternalLinkAlt className="text-[10px]" />
-                      </a>
+                      </button>
                     )}
 
                     {/* GitHub */}
                     {project.githubUrl && (
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          window.open(
+                            project.githubUrl,
+                            "_blank",
+                            "noopener,noreferrer",
+                          );
+                        }}
                         className="inline-flex items-center gap-2 rounded-full border border-[#C6A96B]/40 px-5 py-3 text-xs font-semibold text-[#F5F5F0] transition-all duration-300 hover:-translate-y-1 hover:border-[#C6A96B] hover:bg-[#C6A96B]/10 hover:text-[#C6A96B]"
                       >
                         <FaCode className="text-sm" />
                         Source Code
                         <FaGithub className="text-[15px]" />
-                      </a>
+                      </button>
                     )}
                   </div>
                 </div>
