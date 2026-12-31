@@ -256,6 +256,7 @@ const AdminEditprojectForm = () => {
                   <option value="UI/UX Design">UI/UX Design</option>
                   <option value="Machine Learning">Machine Learning</option>
                   <option value="Data Science">Data Science</option>
+                  <option value="Windows Form Application">Windows Form Application</option>
                 </select>
               </div>
 
