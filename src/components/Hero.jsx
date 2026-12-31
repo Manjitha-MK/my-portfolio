@@ -86,7 +86,7 @@ export default function Hero() {
               <Typewriter
                 words={[
                   "Frontend Developer",
-                  "React Developer",
+                  "Fullstack Developer",
                   "Software Engineer",
                   "AI & ML Enthusiast",
                 ]}
