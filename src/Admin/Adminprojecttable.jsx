@@ -13,10 +13,11 @@ const ProjectTable = () => {
   const [projetsLoad, setProjectLoad] = useState(false);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
+  const API_URL = import.meta.env.VITE_API_URL;
 
   useEffect(() => {
     axios
-      .get("http://localhost:5000/api/projects")
+      .get(`${API_URL}/api/projects`)
       .then((res) => {
         console.log(res.data.projects);
         setProjects(res.data.projects);
@@ -40,7 +41,7 @@ const ProjectTable = () => {
 const handleDelete = (projectId) => {
     if (window.confirm("Are you sure you want to delete this project?")) {
         axios
-            .delete(`http://localhost:5000/api/projects/${projectId}`, {
+            .delete(`${API_URL}/api/projects/${projectId}`, {
                 headers: {
                     Authorization: `Bearer ${sessionStorage.getItem("adminToken")}`
                 }

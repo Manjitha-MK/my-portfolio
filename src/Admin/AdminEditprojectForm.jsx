@@ -29,6 +29,8 @@ const AdminEditprojectForm = () => {
   const [newTech, setNewTech] = useState("");
   const [isFeatured, setIsFeatured] = useState(project.isFeatured);
 
+  const API_URL = import.meta.env.VITE_API_URL;
+
   const handleTechAdd = () => {
     const trimmed = newTech.trim();
     if (trimmed && !technologies.includes(trimmed)) {
@@ -70,7 +72,7 @@ const AdminEditprojectForm = () => {
 
     try {
       await axios.put(
-        `http://localhost:5000/api/projects/${projectId}`,
+        `${API_URL}/api/projects/${projectId}`,
         formData,
         {
           headers: {

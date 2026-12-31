@@ -6,6 +6,7 @@ import { toast } from "react-toastify";
 
 const AdminProjectForm = () => {
   const navigate = useNavigate();
+  const API_URL = import.meta.env.VITE_API_URL;
 
   const [projectId, setProjectId] = useState("");
   const [title, setTitle] = useState("");
@@ -71,15 +72,11 @@ const AdminProjectForm = () => {
         return;
       }
 
-      const response = await axios.post(
-        "http://localhost:5000/api/projects",
-        formData,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
+      const response = await axios.post(`${API_URL}/api/projects`, formData, {
+        headers: {
+          Authorization: `Bearer ${token}`,
         },
-      );
+      });
 
       if (response.status === 201 || response.status === 200) {
         toast.success("Project created successfully!");
@@ -263,7 +260,9 @@ const AdminProjectForm = () => {
                   <option value="UI/UX Design">UI/UX Design</option>
                   <option value="Machine Learning">Machine Learning</option>
                   <option value="Data Science">Data Science</option>
-                  <option value="Windows Form Application">Windows Form Application</option>
+                  <option value="Windows Form Application">
+                    Windows Form Application
+                  </option>
                 </select>
               </div>
 

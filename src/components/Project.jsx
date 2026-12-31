@@ -14,8 +14,10 @@ export default function Projects() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    const API_URL = import.meta.env.VITE_API_URL;
+
     axios
-      .get("http://localhost:5000/api/projects/featured")
+      .get(`${API_URL}/api/projects/featured`)
       .then((res) => {
         setProjects(res.data.projects || []);
       })

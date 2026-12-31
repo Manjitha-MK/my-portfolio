@@ -9,7 +9,7 @@ import "slick-carousel/slick/slick-theme.css";
 import "../assets/ProjectOverview.css";
 import { FaGithub } from "react-icons/fa";
 
-const API_BASE = "http://localhost:5000";
+const API_BASE = import.meta.env.VITE_API_URL;
 
 // ==========================================
 // REUSABLE ICONS

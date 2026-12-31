@@ -22,7 +22,7 @@ export default function Footer() {
     {
       name: "LinkedIn",
       icon: <FaLinkedinIn />,
-      url: "https://linkedin.com/in/YOUR_USERNAME",
+      url: "https://linkedin.com/in/manjitha-kaluarachchi-92b840303",
     },
     {
       name: "Email",
